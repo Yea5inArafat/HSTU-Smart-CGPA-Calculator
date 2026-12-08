@@ -21,8 +21,8 @@ Your Academic Journey, Calculated.
 Overview
 
 
-
-`Live link :` https://hstu-cgpa-calculator.vercel.app/
+`Live link 1 :` https://mycg-hstu.vercel.app/
+`Live link 2 :` https://hstu-cgpa-calculator.vercel.app/
 
 
 
