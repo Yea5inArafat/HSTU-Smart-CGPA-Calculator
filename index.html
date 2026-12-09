@@ -1716,6 +1716,14 @@
           return t;
         }
 
+        // A course is passed only when its effective letter grade is not F and GP is positive.
+        // Checking both fields prevents inconsistent imported/stored grade data from counting F credits as passed.
+        function isPassingResult(letterGrade, gradePoint) {
+          const letter = normalizeGradeLetter(letterGrade);
+          const gp = Number(gradePoint);
+          return !!letter && letter !== "F" && Number.isFinite(gp) && gp > 0;
+        }
+
         function getExamEligibility(origLg, origGp) {
           if (!origLg || origGp === null || origGp === undefined) {
             return { canImprovement: false, canRepeat: false };
@@ -1992,7 +2000,7 @@
           Object.values(byCode).forEach(list => {
             // HSTU rule: F attempts never contribute credits or quality points to CGPA.
             // Apply the selected repeat policy only to passing attempts.
-            const passingAttempts = list.filter(it => Number(it.gp) > 0);
+            const passingAttempts = list.filter(it => isPassingResult(it.res.effectiveLetterGrade, it.gp));
             if (passingAttempts.length === 0) return;
 
             if (policy === "REPLACE_WITH_LATEST") {
@@ -2032,7 +2040,7 @@
               if (res.effectiveLetterGrade && res.effectiveGradePoint !== null) {
                 const gp = Number(res.effectiveGradePoint);
                 sPublished++;
-                if (gp > 0) {
+                if (isPassingResult(res.effectiveLetterGrade, gp)) {
                   // Only passed courses contribute to semester SGPA credits and quality points.
                   sGraded += cr;
                   sQp += cr * gp;
@@ -2046,13 +2054,13 @@
                   if (res.badgeTone === "success") improvedCount++;
                   else if (res.badgeTone === "primary") retainedCount++;
                 }
-                if (includedKeys.has(sIdx + "-" + cIdx) && gp > 0) {
+                if (includedKeys.has(sIdx + "-" + cIdx) && isPassingResult(res.effectiveLetterGrade, gp)) {
                   cumCr += cr;
                   cumQp += cr * gp;
                 }
               }
             });
-            const sgpa = sGraded > 0 ? Number((sQp / sGraded).toFixed(2)) : null;
+            const sgpa = sPublished > 0 ? (sGraded > 0 ? Number((sQp / sGraded).toFixed(2)) : 0) : null;
             const cumCgpa = cumCr > 0 ? Number((cumQp / cumCr).toFixed(2)) : null;
 
             const regCents = Math.round(sReg * 100);
@@ -2092,7 +2100,8 @@
             if (sgpa !== null) {
               latestSgpa = sgpa;
               if (bestSgpa === null || sgpa > bestSgpa) bestSgpa = sgpa;
-              if (isPromoted !== false) {
+              // A semester with published grades but zero passed credits is not completed.
+              if (sGraded > 0 && isPromoted !== false) {
                 completedSlots.add(sem.levelNumber + "-" + sem.semesterNumber);
               }
             }
@@ -2105,9 +2114,12 @@
               sgpa,
               cumCgpa,
               gradedCredits: sGraded,
+              qualityPoints: sQp,
               registeredCredits: sReg,
               passedCredits: sPassed,
               failedCredits: sFailed,
+              isPublished: sPublished > 0,
+              publicationStatus: sPublished > 0 ? "Published" : (sem.publicationStatus || "Unpublished"),
               passPercentage,
               isPromoted,
               promotionStatus,
@@ -2433,8 +2445,8 @@
                 titleDiv.textContent = semItem.label;
                 const metaDiv = document.createElement("div");
                 metaDiv.className = "small text-secondary";
-                const statusLabel = semItem.sgpa !== null ? "Published" : (semItem.publicationStatus || "Unpublished");
-                const passedMeta = (semItem.isPromoted === false && semItem.passPercentage !== null)
+                const statusLabel = semItem.isPublished ? "Published" : (semItem.publicationStatus || "Unpublished");
+                const passedMeta = (semItem.isPublished && semItem.passPercentage !== null)
                   ? (" | Passed: " + semItem.passedCredits.toFixed(2) + "/" + semItem.registeredCredits.toFixed(2) + " Cr (" + semItem.passPercentage.toFixed(1) + "%)")
                   : "";
                 metaDiv.textContent = "SGPA: " + (semItem.sgpa !== null ? semItem.sgpa.toFixed(2) : "--")
@@ -2502,10 +2514,8 @@
 
               const tdPassedCr = document.createElement("td");
               tdPassedCr.setAttribute("data-label", "Passed Cr");
-              if (s.isPromoted === false && s.passPercentage !== null) {
+              if (s.isPublished && s.passPercentage !== null) {
                 tdPassedCr.textContent = s.passedCredits.toFixed(2) + " / " + s.registeredCredits.toFixed(2) + " (" + s.passPercentage.toFixed(1) + "%)";
-              } else if (s.isPromoted === true) {
-                tdPassedCr.textContent = s.passedCredits.toFixed(2) + " / " + s.registeredCredits.toFixed(2);
               } else {
                 tdPassedCr.textContent = "--";
               }
@@ -2518,7 +2528,7 @@
               const tdPub = document.createElement("td");
               tdPub.setAttribute("data-label", "Status");
               const pubBadge = document.createElement("span");
-              pubBadge.className = "badge me-1 " + (s.sgpa !== null ? "text-bg-success" : "text-bg-secondary");
+              pubBadge.className = "badge me-1 " + (s.isPublished ? "text-bg-success" : "text-bg-secondary");
               pubBadge.textContent = s.publicationStatus;
               const promoBadge = document.createElement("span");
               promoBadge.className = "badge " + (s.isPromoted === true ? "text-bg-primary" : (s.isPromoted === false ? "text-bg-danger" : "text-bg-secondary"));
@@ -2567,7 +2577,7 @@
           document.getElementById("planCompCrInput").value = sum.completedCredits;
           let qp = 0;
           sum.semSummaries.forEach(s => {
-            if (s.sgpa !== null) qp += s.gradedCredits * s.sgpa;
+            qp += Number(s.qualityPoints) || 0;
           });
           document.getElementById("planQpInput").value = qp.toFixed(2);
           const body = document.getElementById("planFutureBody");
