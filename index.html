@@ -1360,13 +1360,13 @@
                             <strong>Quality Points (QP):</strong> <code>Course Credit &times; Effective Grade Point</code>.
                           </li>
                           <li class="mb-2">
-                            <strong>Semester GPA (SGPA):</strong> Total semester Quality Points divided by total graded credits in that semester (rounded to 2 decimal places).
+                            <strong>Semester GPA (SGPA):</strong> Total semester Quality Points divided by passed-course credits in that semester (rounded to 2 decimal places).
                           </li>
                           <li class="mb-2">
                             <strong>Overall CGPA:</strong> Total included Quality Points across all semesters divided by total included graded credits (rounded to 2 decimal places).
                           </li>
                           <li>
-                            <strong>Failed Courses (F):</strong> Count toward attempted/graded credits with <code>0.00</code> quality points and are tracked under <strong>Failed Credits</strong> until passed via Repeat.
+                            <strong>Failed Courses (F):</strong> Excluded from SGPA and CGPA credits and quality points; tracked separately under <strong>Failed Credits</strong> until passed via Repeat.
                           </li>
                         </ul>
 
@@ -1990,14 +1990,19 @@
           });
 
           Object.values(byCode).forEach(list => {
+            // HSTU rule: F attempts never contribute credits or quality points to CGPA.
+            // Apply the selected repeat policy only to passing attempts.
+            const passingAttempts = list.filter(it => Number(it.gp) > 0);
+            if (passingAttempts.length === 0) return;
+
             if (policy === "REPLACE_WITH_LATEST") {
-              includedKeys.add(list[list.length - 1].key);
+              includedKeys.add(passingAttempts[passingAttempts.length - 1].key);
             } else if (policy === "KEEP_BEST_GRADE") {
-              let best = list[0];
-              list.forEach(it => { if (it.gp >= best.gp) best = it; });
+              let best = passingAttempts[0];
+              passingAttempts.forEach(it => { if (it.gp >= best.gp) best = it; });
               includedKeys.add(best.key);
             } else {
-              list.forEach(it => includedKeys.add(it.key));
+              passingAttempts.forEach(it => includedKeys.add(it.key));
             }
           });
 
@@ -2016,7 +2021,7 @@
 
           chronological.forEach((sem, sIdx) => {
             if (sem.levelNumber > highestLevel) highestLevel = sem.levelNumber;
-            let sGraded = 0, sReg = 0, sQp = 0, sPassed = 0, sFailed = 0;
+            let sGraded = 0, sReg = 0, sQp = 0, sPassed = 0, sFailed = 0, sPublished = 0;
             const resolvedCourses = [];
             (sem.courses || []).forEach((c, cIdx) => {
               const cr = Number(c.credit) || 0;
@@ -2025,24 +2030,25 @@
               sReg += cr;
               regCr += cr;
               if (res.effectiveLetterGrade && res.effectiveGradePoint !== null) {
-                const gp = res.effectiveGradePoint;
-                sGraded += cr;
-                sQp += cr * gp;
+                const gp = Number(res.effectiveGradePoint);
+                sPublished++;
                 if (gp > 0) {
+                  // Only passed courses contribute to semester SGPA credits and quality points.
+                  sGraded += cr;
+                  sQp += cr * gp;
                   sPassed += cr;
                 } else {
+                  // Failed courses are tracked separately and excluded from GPA denominators.
                   sFailed += cr;
+                  totalFailedCr += cr;
                 }
                 if (res.examType !== "REGULAR") {
                   if (res.badgeTone === "success") improvedCount++;
                   else if (res.badgeTone === "primary") retainedCount++;
                 }
-                if (includedKeys.has(sIdx + "-" + cIdx)) {
+                if (includedKeys.has(sIdx + "-" + cIdx) && gp > 0) {
                   cumCr += cr;
                   cumQp += cr * gp;
-                  if (gp === 0) {
-                    totalFailedCr += cr;
-                  }
                 }
               }
             });
@@ -2051,7 +2057,9 @@
 
             const regCents = Math.round(sReg * 100);
             const passedCents = Math.round(sPassed * 100);
-            const hasGraded = sGraded > 0 && regCents > 0;
+            // Any published grade (including all-F results) is enough to evaluate promotion.
+            // Promotion is based on passed credits / all registered credits, at the 50% threshold.
+            const hasGraded = sPublished > 0 && regCents > 0;
             const passPercentage = hasGraded ? Number(((sPassed * 100) / sReg).toFixed(1)) : null;
             const isPromoted = hasGraded ? (passedCents * 100 >= regCents * 50) : null;
             const sameLabel = getSemesterSlotLabel(sem.levelNumber, sem.semesterNumber);
