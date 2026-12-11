@@ -21,8 +21,8 @@ Your Academic Journey, Calculated.
 Overview
 
 
-`Live link 1 :` https://mycg-hstu.vercel.app/
-`Live link 2 :` https://hstu-cgpa-calculator.vercel.app/
+`Live link 1 :` [mycg-hstu.vercel.app](https://mycg-hstu.vercel.app/)
+`Live link 2 :` [hstu-cgpa-calculator.vercel.app](https://hstu-cgpa-calculator.vercel.app/)
 
 
 
@@ -524,11 +524,11 @@ Md. Yeasin Arafat
 
 
 
-`GitHub:` https://github.com/Yea5inArafat
+`GitHub:` [@Yea5inArafat](https://github.com/Yea5inArafat)
 
-`Portfolio:` https://yea5inarafat.vercel.app
+`Portfolio:` [yea5inarafat.vercel.app](https://yea5inarafat.vercel.app)
 
-`Facebook:` https://www.facebook.com/Yea5inArafat
+`Facebook:` [@Yea5inArafat](https://www.facebook.com/Yea5inArafat)
 
 
 
