@@ -65,8 +65,11 @@ User Experience
 Live Application
 
 Platform Link
+
 Main Website [mycg-hstu.vercel.app](https://mycg-hstu.vercel.app/)
+
 Alternative Website [hstu-cgpa-calculator.vercel.app](https://hstu-cgpa-calculator.vercel.app/)
+
 Source Code [GitHub Repository](https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator)
 
 The availability of live deployments may change.
