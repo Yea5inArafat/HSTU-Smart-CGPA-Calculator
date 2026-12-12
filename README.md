@@ -64,10 +64,10 @@ User Experience
 
 Live Application
 
-Platform| Link
-Main Website| [mycg-hstu.vercel.app](https://mycg-hstu.vercel.app/)
-Alternative Website| [hstu-cgpa-calculator.vercel.app](https://hstu-cgpa-calculator.vercel.app/)
-Source Code| [GitHub Repository](https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator)
+Platform Link
+Main Website [mycg-hstu.vercel.app](https://mycg-hstu.vercel.app/)
+Alternative Website [hstu-cgpa-calculator.vercel.app](https://hstu-cgpa-calculator.vercel.app/)
+Source Code [GitHub Repository](https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator)
 
 The availability of live deployments may change.
 
@@ -177,7 +177,7 @@ Students can import supported academic result files from the HSTU MyInfo portal.
 
 Import Workflow
 
-1. Visit the official [HSTU MyInfo Portal](https://myinfo.hstu.ac.bd/home/past_examinations).
+1. Visit the official [HSTU MyInfo Portal](https://myinfo.hstu.ac.bd/home/past_examinations)
 2. Access your academic examination results.
 3. Save the result page in a supported HTML or MHT/MHTML format.
 4. Open HSTU Smart CGPA.
