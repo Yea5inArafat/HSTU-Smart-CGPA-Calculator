@@ -1,547 +1,287 @@
-HSTU Smart CGPA
+HSTU Smart CGPA Calculator
 
-
-
-A Student Academic Performance Calculator for Hajee Mohammad Danesh Science \& Technology University (HSTU).
-
-
-
-HSTU Smart CGPA is a Java-based web application designed to help HSTU students manage, calculate, and analyze their academic performance. It provides semester-wise SGPA, overall CGPA, target CGPA planning, grade simulation, and academic performance analytics through a user-friendly interface.
-
-
-
-Your Academic Journey, Calculated.
-
-
-
-\---
-
-
+<p align="center">
+  <strong>Your Academic Journey, Calculated.</strong>
+</p><p align="center">
+  A smart academic performance management and CGPA calculator built for students of Hajee Mohammad Danesh Science & Technology University (HSTU), Bangladesh.
+</p><p align="center">
+  <a href="https://mycg-hstu.vercel.app/">Live Demo</a> ·
+  <a href="https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator">GitHub Repository</a> ·
+  <a href="https://yea5inarafat.vercel.app/">Developer Portfolio</a>
+</p>---
 
 Overview
 
+HSTU Smart CGPA is an academic performance management application designed to make semester-wise result tracking, SGPA and CGPA calculation, and academic planning easier for HSTU students.
 
-`Live link 1 :` [mycg-hstu.vercel.app](https://mycg-hstu.vercel.app/)
-`Live link 2 :` [hstu-cgpa-calculator.vercel.app](https://hstu-cgpa-calculator.vercel.app/)
+Instead of manually calculating grades and maintaining scattered academic records, students can organize their courses, import supported result files, track academic progress, and explore future CGPA possibilities in one place.
 
-
-
-Managing academic results across multiple semesters can be challenging. HSTU Smart CGPA simplifies this process by allowing students to import their academic results, manage course information, calculate their GPA, and plan their future academic performance.
-
-
-
-The application supports both automatic result import and manual course entry, giving students flexibility in managing their academic records.
-
-
+The goal is simple: make academic performance tracking easier, more transparent, and more accessible.
 
 Features
 
-
-
 Academic Result Management
 
+- Import academic results from supported MyInfo HTML files.
+- Support for MHT/MHTML result files where the backend parser is available.
+- Manually add, edit, and manage course information.
+- Organize academic records semester-wise.
+- Manage multiple student profiles.
 
+SGPA & CGPA Calculator
 
-\- Import academic results from MyInfo HTML files.
-
-\- Support for MHT/MHTML result files through the backend parser.
-
-\- Manually add, edit, and manage course information.
-
-\- Manage multiple student profiles.
-
-\- Organize academic records semester-wise.
-
-
-
-CGPA \& SGPA Calculation
-
-
-
-\- Automatic semester-wise SGPA calculation.
-
-\- Credit-weighted overall CGPA calculation.
-
-\- Course-wise grade and grade-point management.
-
-\- Configurable grading scale.
-
-\- Configurable repeat-course calculation policies.
-
-\- Excludes unpublished or missing grades from GPA calculations.
-
-
+- Automatic semester-wise SGPA calculation.
+- Credit-weighted overall CGPA calculation.
+- Course-wise grade and grade-point management.
+- Configurable grading scale.
+- Repeat-course calculation policy support.
+- Excludes unpublished or missing grades from GPA calculations.
 
 Academic Planning
 
+- Target CGPA planner.
+- Calculate the required GPA for remaining semesters.
+- What-if grade simulation.
+- Track completed and registered credits.
+- Analyze academic progress.
 
+Reports & Data Management
 
-\- Target CGPA planner to calculate the GPA required in remaining semesters.
+- Academic performance visualization.
+- CSV, PDF, and JSON export support.
+- JSON backup and restore.
+- Academic record management.
 
-\- What-if grade simulator to explore possible academic outcomes.
+User Experience
 
-\- Track completed and registered credits.
+- Responsive interface for desktop and mobile.
+- Light and dark themes.
+- Bengali and English language support.
+- Semester-based academic dashboard.
+- Modern interface with interactive charts and icons.
 
-\- Analyze academic progress.
+---
 
+Live Application
 
+Platform| Link
+Main Website| "mycg-hstu.vercel.app" (https://mycg-hstu.vercel.app/)
+Alternative Website| "hstu-cgpa-calculator.vercel.app" (https://hstu-cgpa-calculator.vercel.app/)
+Source Code| "GitHub Repository" (https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator)
 
-Data Visualization \& Export
+The availability of live deployments may change.
 
-
-
-\- Academic performance charts using Chart.js.
-
-\- Export academic data to CSV, PDF, and JSON.
-
-\- JSON backup and restore support.
-
-
-
-User Interface
-
-
-
-\- Responsive interface for desktop and mobile devices.
-
-\- Light and dark themes.
-
-\- Bengali and English language support.
-
-\- Semester-based academic dashboard.
-
-\- Bootstrap 5 and Lucide icons.
-
-
+---
 
 Technology Stack
 
-
+The repository contains frontend tooling and Java/Spring Boot backend configuration.
 
 Category| Technologies
-
-Language| Java 21
-
-Backend| Spring Boot 3.4.3
-
-Web Framework| Spring MVC
-
-Template Engine| Thymeleaf
-
-Database| SQLite
-
-ORM| Spring Data JPA, Hibernate
-
-Frontend| HTML5, CSS3, JavaScript
-
-UI Framework| Bootstrap 5
-
+Frontend| React 19, TypeScript
+Build Tool| Vite
+Styling| Tailwind CSS
+Icons| Lucide React
+Animation| Motion
 Charts| Chart.js
-
-Icons| Lucide
-
+Backend Configuration| Java 21, Spring Boot 3.4.3
+Backend Framework| Spring MVC
+Database| SQLite
+ORM| Spring Data JPA, Hibernate
 HTML Parsing| Jsoup
-
 MHT/MHTML Parsing| Apache Mime4j
-
 PDF Generation| OpenPDF
-
-Validation| Jakarta Bean Validation
-
 Build Tool| Maven
+Additional Runtime| Node.js, Express
 
-Testing| JUnit 5, Spring Boot Test
-
-
-
-\#Project Structure
-
-```
-
-hstu-smart-cgpa/
-
-│
-
-├── src/
-
-│   ├── main/
-
-│   │   ├── java/
-
-│   │   │   └── ...
-
-│   │   └── resources/
-
-│   │       ├── static/
-
-│   │       │   ├── css/
-
-│   │       │   ├── js/
-
-│   │       │   └── ...
-
-│   │       ├── templates/
-
-│   │       └── application.properties
-
-│   │
-
-│   └── test/
-
-│       └── java/
-
-│
-
-├── data/                 # Local SQLite database (generated)
-
-├── pom.xml
-
-├── README.md
-
-└── .gitignore
-
-```
-
-The structure above is a high-level overview. Actual package and resource names may vary.
-
-
+---
 
 Getting Started
 
-
+Follow these instructions to set up the project locally.
 
 Prerequisites
 
+Install the following tools:
 
+- "Git" (https://git-scm.com/)
+- "Node.js 22" (https://nodejs.org/)
+- "Java JDK 21" (https://adoptium.net/)
+- "Apache Maven" (https://maven.apache.org/)
 
-Make sure you have installed:
-
-
-
-\- Java Development Kit (JDK) 21
-
-\- Apache Maven 3.9+
-
-\- Git
-
-
-
-Verify your installations:
-
-```
-
-java -version
-
-mvn -version
+Verify the installations:
 
 git --version
+node --version
+npm --version
+java -version
+mvn -version
 
-```
-
-1\. Clone the Repository
-
-
+1. Clone the Repository
 
 git clone https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator.git
 
+2. Navigate to the Project
 
+cd HSTU-Smart-CGPA-Calculator
 
-2\. Navigate to the Project Directory
+3. Install Frontend Dependencies
 
+npm install
 
+4. Configure Environment Variables
 
-cd hstu-smart-cgpa
+Check the ".env.example" file in the repository.
 
+Create your local ".env" file if required and configure the necessary environment variables.
 
+Important: Never commit API keys, passwords, tokens, or private environment files to GitHub.
 
-3\. Run Tests
+5. Start the Development Server
 
+npm run dev
 
+Open the local URL displayed in your terminal.
 
-mvn clean test
+6. Build for Production
 
+npm run build
 
+To preview the production build:
 
-4\. Build the Application
+npm run preview
 
+7. Java Backend (Where Applicable)
 
+The repository also includes a Maven/Spring Boot configuration.
 
-mvn clean package
-
-
-
-5\. Run the Application
-
-
-
-java `-jar target/smart-cgpa-1.0.0.jar`
-
-
-
-Alternatively, run directly using Maven:
-
-
+To run the Java application:
 
 mvn spring-boot:run
 
-
-
-6\. Open in Your Browser
-
-
-
-Visit:
-
-
-
-`http://localhost:8080`
-
-
-
-The application should now be running locally.
-
-
-
-Database
-
-
-
-HSTU Smart CGPA uses SQLite for local data persistence.
-
-
-
-\- The database is stored in the "data/" directory.
-
-\- The application creates the required data directory during startup.
-
-\- Academic data is stored locally in the application database.
-
-\- Database files are excluded from Git through ".gitignore".
-
-
-
-Important: Keep a separate backup of your database if you want to preserve your academic records.
-
-
-
-Result Import
-
-
-
-Students can import their academic results using supported MyInfo result files.
-
-
-
-General workflow:
-
-```
-
-1\. Access your academic result through the HSTU MyInfo portal.
-
-2\. Save the relevant result page in a supported HTML or MHT/MHTML format.
-
-3\. Open HSTU Smart CGPA.
-
-4\. Select the result import option.
-
-5\. Upload the saved file.
-
-6\. Review the extracted academic information.
-
-7\. Confirm the imported data before saving.
-
-```
-
-Manual course entry is also available as an alternative.
-
-
-
-MyInfo Portal: https://myinfo.hstu.ac.bd/home/past\_examinations
-
-
-
-Never share your MyInfo password, session cookies, or authentication tokens with this application.
-
-
-
-Calculation Notes
-
-
-
-The application calculates SGPA and CGPA using credit-weighted grade points.
-
-
-
-SGPA:
-
-
-
-\[
-
-SGPA = \\frac{\\sum (Credit \\times GradePoint)}{\\sum Credit}
-
-]
-
-
-
-Overall CGPA:
-
-
-
-\[
-
-CGPA = \\frac{\\text{Total Quality Points}}{\\text{Total Included Credits}}
-
-]
-
-
-
-Overall CGPA is calculated using course-level credits and grade points, rather than taking a simple average of semester GPAs.
-
-
-
-Calculation results depend on the selected grading scale and repeat-course policy. Students should verify these settings against the applicable official HSTU academic regulations.
-
-
-
-Testing
-
-
-
-The project includes automated tests using JUnit 5 and Spring Boot Test.
-
-
-
-Run the test suite:
-
-
+To run tests:
 
 mvn clean test
 
-
-
-Build the application:
-
-
+To build the Java application:
 
 mvn clean package
 
+Use the backend setup that corresponds to the active application configuration.
 
+---
 
-Additional testing should cover:
+Importing Academic Results
 
+Students can import supported academic result files from the HSTU MyInfo portal.
 
+Import Workflow
 
-\- Result import accuracy.
+1. Visit the official "HSTU MyInfo Portal" (https://myinfo.hstu.ac.bd/home/past_examinations).
+2. Access your academic examination results.
+3. Save the result page in a supported HTML or MHT/MHTML format.
+4. Open HSTU Smart CGPA.
+5. Select the result import option.
+6. Upload the saved file.
+7. Review the extracted academic information.
+8. Confirm the information before saving.
 
-\- SGPA and CGPA calculations.
+Manual course entry is also available as an alternative.
 
-\- Repeat-course policies.
+Privacy Reminder: Never provide your MyInfo password, OTP, session cookies, or authentication tokens to this application.
 
-\- Database persistence.
+---
 
-\- CSV and PDF exports.
+CGPA Calculation Method
 
-\- Mobile and desktop responsiveness.
+The calculator uses credit-weighted grade points.
 
+Semester GPA (SGPA)
 
+[
+SGPA = \frac{\sum(Credit \times GradePoint)}{\sum Credit}
+]
 
-Security \& Privacy
+Cumulative GPA (CGPA)
 
+[
+CGPA = \frac{Total\ Quality\ Points}{Total\ Included\ Credits}
+]
 
+Overall CGPA is calculated using course-level credits and grade points, rather than taking a simple average of semester GPAs.
 
-\- Do not submit MyInfo passwords or session credentials.
+Calculation results depend on the selected grading scale and repeat-course policy. Students should verify these settings against the applicable official HSTU academic regulations.
 
-\- Review imported results before saving them.
+---
 
-\- Do not upload personal academic records to public repositories.
+Data Privacy & Security
 
-\- Keep database files and private backups out of version control.
+Academic records are personal information. Protecting them is important.
 
-\- Use HTTPS, authentication, and proper authorization before deploying a multi-user online version.
+- Never share your MyInfo password or authentication credentials.
+- Review imported files before saving academic information.
+- Do not upload personal academic records to public repositories.
+- Keep private backups and database files out of version control.
+- Use only trusted devices when accessing personal academic records.
+- Verify the application's data storage and privacy behavior before using it on shared devices.
 
+This project is an independent student-developed application. It should not be treated as an official university authentication or result service.
 
+---
 
-Current architecture: The application is designed for local, single-host use with multiple student profiles. Profile switching does not provide independent user authentication or secure multi-user data isolation.
+Disclaimer
 
+HSTU Smart CGPA is an independent student-developed project.
 
+It is not an official HSTU application and is not affiliated with, endorsed by, or maintained by Hajee Mohammad Danesh Science & Technology University unless officially authorized.
 
-Important Disclaimer
+All calculated results are intended for personal academic tracking and planning purposes. Always verify official grades, examination results, and academic regulations through the university's official platforms.
 
-
-
-HSTU Smart CGPA is an independent student-developed academic calculation tool.
-
-
-
-It is not an official HSTU examination result portal, and it is not affiliated with, endorsed by, or maintained by Hajee Mohammad Danesh Science \& Technology University unless officially authorized.
-
-
-
-Calculated academic results are intended for personal academic tracking and planning. Always verify official results and academic regulations through the university.
-
-
+---
 
 Future Improvements
 
-
-
 Potential future enhancements include:
 
+- Improved academic analytics and visual reports.
+- More comprehensive result-import support.
+- Enhanced mobile experience.
+- Improved data backup and recovery.
+- Secure multi-user authentication and authorization.
+- More flexible academic planning tools.
+- Better validation of grading rules against official regulations.
 
+---
 
-\- Secure multi-user authentication and authorization.
-
-\- Cloud-based academic data synchronization.
-
-\- Improved mobile experience.
-
-\- More comprehensive academic analytics.
-
-\- Additional result-import formats.
-
-\- Automated verification of grading rules against official academic regulations.
-
-
-
-Contributing
-
-
+Feedback & Contributions
 
 Suggestions, bug reports, and feature requests are welcome.
 
+If you discover a bug or have an idea to improve the application:
 
+1. Open the "GitHub Issues" (https://github.com/Yea5inArafat/HSTU-Smart-CGPA-Calculator/issues) page.
+2. Describe the issue or feature request.
+3. Include relevant details and screenshots when possible.
 
-If you find an issue or have an idea for improvement, please open a GitHub Issue.
+Contributions and constructive feedback are appreciated.
 
+---
 
-
-Author
-
-
+Developer
 
 Md. Yeasin Arafat
 
+CSE Student | Developer | HSTU
 
-
-`GitHub:` [@Yea5inArafat](https://github.com/Yea5inArafat)
-
-`Portfolio:` [yea5inarafat.vercel.app](https://yea5inarafat.vercel.app)
-
-`Facebook:` [@Yea5inArafat](https://www.facebook.com/Yea5inArafat)
-
-
-
-\---
-
-
+<p>
+  <a href="https://yea5inarafat.vercel.app/">Portfolio</a> ·
+  <a href="https://github.com/Yea5inArafat">GitHub</a> ·
+  <a href="https://www.facebook.com/Yea5inArafat">Facebook</a>
+</p>---
 
 <p align="center">
-
-&#x20; HSTU Smart CGPA<br>
-
-&#x20; Your Academic Journey, Calculated.
-
+  <strong>HSTU Smart CGPA</strong><br>
+  Your Academic Journey, Calculated.
+</p><p align="center">
+  Made with care for the HSTU student community.
 </p>
-
-
